@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Video Editor & Visual Storyteller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #080808;
+    --bg-2: #121212;
+    --bg-3: #1c1b1b;
+    --gold: #c5a46d;
+    --text: #f5f5f5;
+    --muted: #929292;
+    --border: #313030;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; width: 100%; }
+  .eyebrow { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  .display { font-family: 'Bebas Neue', sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--text); font-weight: 400; }
+  .serif-italic { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); letter-spacing: -0.5px; }
+  .muted { color: var(--muted); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 32px; border-radius: 6px; font-family: 'Inter', sans-serif; font-weight: 500; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; cursor: pointer; border: 1px solid transparent; white-space: nowrap; transition: opacity .2s, transform .2s; }
+  .btn:hover { opacity: .88; transform: translateY(-1px); }
+  .btn-primary { background: var(--gold); color: var(--bg); }
+  .btn-secondary { background: rgba(8,8,8,.6); border-color: var(--border); color: var(--text); padding: 17px 33px; }
+
+  /* HERO */
+  .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 112px 0 32px; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background:
+      radial-gradient(ellipse at 70% 30%, rgba(197,164,109,.22), transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(197,164,109,.08), transparent 60%),
+      linear-gradient(135deg, #1a1612 0%, #080808 70%); z-index: 0; }
+  .hero-scrim-l { position: absolute; inset: 0; background: linear-gradient(to right, #080808 0%, rgba(8,8,8,.85) 50%, rgba(8,8,8,.35) 100%); z-index: 1; }
+  .hero-scrim-b { position: absolute; inset: 0; background: linear-gradient(to top, #080808 0%, rgba(8,8,8,0) 50%); z-index: 1; }
+  .hero-content { position: relative; z-index: 2; max-width: 896px; }
+  .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 24px; }
+  .hero h1 { font-size: 88px; line-height: 84px; }
+  .hero h1 .row2 { display: flex; align-items: baseline; gap: 14px; }
+  .hero h1 .serif-italic { font-size: 88px; line-height: 84px; }
+  .hero-lead { font-size: 18px; line-height: 28px; color: rgba(245,245,245,.9); max-width: 656px; }
+  .hero-quote { font-family: 'Playfair Display', serif; font-style: italic; color: var(--muted); font-size: 16px; line-height: 26px; margin-top: 8px; }
+  .hero-ctas { display: flex; gap: 16px; align-items: center; padding-top: 8px; flex-wrap: wrap; }
+  .hero-meta { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 32px; }
+  .meta-txt { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .meta-txt.gold { color: var(--gold); }
+
+  /* SECTIONS */
+  .section { padding: 97px 0 96px; border-top: 1px solid var(--bg-3); }
+  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-bottom: 32px; }
+  .section-head h2 { font-size: 64px; line-height: 64px; }
+  .section-head p { font-size: 16px; line-height: 26px; color: var(--muted); max-width: 448px; }
+  .section-alt { background: var(--bg-2); }
+
+  /* ACHIEVEMENTS */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(18,18,18,.4); border: 1px solid var(--border); border-radius: 12px; }
+  .stat { padding: 32px; display: flex; flex-direction: column; gap: 8px; }
+  .stat + .stat { border-left: 1px solid var(--border); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; color: var(--gold); font-size: 88px; line-height: 84px; }
+  .stat-label { font-weight: 500; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  /* EXPERTISE */
+  .expertise-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .card-int { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; height: 335px; padding: 33px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; text-decoration: none; color: inherit; transition: border-color .25s, transform .25s; }
+  .card-int:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .card-int::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #080808 0%, rgba(8,8,8,.15) 100%); z-index: 0; }
+  .card-int > * { position: relative; z-index: 1; }
+  .card-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .card-title { font-family: 'Bebas Neue', sans-serif; font-size: 28px; line-height: 32px; letter-spacing: 1px; text-transform: uppercase; }
+  .card-desc { font-size: 14px; line-height: 22px; color: var(--muted); letter-spacing: .1px; margin-top: 4px; }
+  .arrow { color: var(--gold); font-size: 28px; line-height: 1; }
+
+  /* REVIEWS */
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review { background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 33px; display: flex; flex-direction: column; gap: 24px; }
+  .quote-mark { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); font-size: 64px; line-height: 64px; }
+  .review p.body { font-size: 16px; line-height: 26px; color: var(--text); }
+  .review-foot { border-top: 1px solid var(--bg-3); padding-top: 17px; margin-top: auto; display: flex; align-items: center; gap: 16px; }
+  .avatar { width: 40px; height: 40px; border-radius: 9999px; background: var(--bg-3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 12px; letter-spacing: 2px; color: var(--gold); flex-shrink: 0; }
+  .who-name { font-weight: 500; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text); }
+  .who-role { font-weight: 500; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+  /* OUTRO / CONTACT */
+  .outro { position: relative; overflow: hidden; border-top: 1px solid var(--bg-3); padding: 97px 0 96px; }
+  .outro-bg { position: absolute; inset: 0; background:
+      radial-gradient(ellipse at 50% 0%, rgba(197,164,109,.18), transparent 60%),
+      linear-gradient(to bottom, #0d0c0a, #080808); z-index: 0; }
+  .outro-scrim { position: absolute; inset: 0; background: linear-gradient(to top, #080808 0%, rgba(8,8,8,.75) 100%); z-index: 1; }
+  .outro-inner { position: relative; z-index: 2; max-width: 896px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .outro-title { font-size: 88px; line-height: 84px; }
+  .outro-title .serif-italic { display: block; font-size: 88px; line-height: 84px; }
+  .outro-tag { font-size: 18px; line-height: 28px; color: var(--text); }
+  .outro-body { font-size: 16px; line-height: 26px; color: rgba(245,245,245,.85); max-width: 576px; }
+  .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding-top: 24px; }
+  .social a { font-weight: 500; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .social a:hover { color: var(--gold); }
+  .outro-closing { font-family: 'Playfair Display', serif; font-style: italic; color: var(--gold); font-size: 16px; padding-top: 16px; }
+
+  /* FREE AUDIT FORM (only 3 fields) */
+  .audit { width: 100%; max-width: 480px; margin-top: 8px; background: rgba(18,18,18,.7); border: 1px solid var(--border); border-radius: 12px; padding: 32px; text-align: left; display: flex; flex-direction: column; gap: 16px; }
+  .audit label { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  .audit input { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; outline: none; transition: border-color .2s; }
+  .audit input:focus { border-color: var(--gold); }
+  .audit button { width: 100%; cursor: pointer; border: none; font-family: 'Inter', sans-serif; }
+  .audit button:disabled { opacity: .6; cursor: wait; transform: none; }
+  .status { font-size: 14px; line-height: 22px; text-align: center; min-height: 22px; }
+  .status.ok { color: var(--gold); }
+  .status.err { color: #e07a6a; }
+  .pay-link { display: none; }
+  .pay-link.show { display: inline-flex; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero h1, .hero h1 .serif-italic, .outro-title, .outro-title .serif-italic, .stat-num { font-size: 72px; line-height: 70px; }
+    .section-head h2 { font-size: 52px; line-height: 54px; }
+    .reviews { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .wrap, .outro-inner { padding: 0 20px; }
+    .hero { padding-top: 96px; }
+    .hero h1, .hero h1 .serif-italic, .outro-title, .outro-title .serif-italic { font-size: 52px; line-height: 56px; }
+    .hero-lead, .outro-tag { font-size: 16px; line-height: 26px; }
+    .section { padding: 64px 0; }
+    .section-head h2 { font-size: 44px; line-height: 46px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: none; border-top: 1px solid var(--border); }
+    .stat:nth-child(4) { border-top: 1px solid var(--border); }
+    .stat-num { font-size: 60px; line-height: 60px; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .card-int { height: 280px; }
+    .hero-ctas .btn { width: 100%; }
+    .audit { padding: 24px; }
+  }
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat + .stat { border-left: none; border-top: 1px solid var(--border); }
+    .hero h1, .hero h1 .serif-italic, .outro-title, .outro-title .serif-italic { font-size: 42px; line-height: 46px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim-l"></div>
+  <div class="hero-scrim-b"></div>
+
+  <div class="wrap hero-content hero-inner">
+    <div class="eyebrow">Video Editor • Visual Storyteller • Creative Artist</div>
+    <h1 class="display">
+      I DON'T JUST EDIT VIDEOS.
+      <span class="row2"><span style="font-family:'Bebas Neue',sans-serif;">I</span> <span class="serif-italic">Create Feelings.</span></span>
+    </h1>
+    <p class="hero-lead">Turning ordinary moments into extraordinary visual experiences. I craft cinematic stories through creative editing, rhythm, transitions and emotion.</p>
+    <p class="hero-quote">Every frame has a purpose. Every story deserves an impact.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#work">Explore My Work</a>
+      <a class="btn btn-secondary" href="#contact">Let's Collaborate</a>
+    </div>
+  </div>
+
+  <div class="wrap hero-meta">
+    <div class="meta-txt">Based in India • Available worldwide</div>
+    <div class="meta-txt gold">Scroll to explore ↓</div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="section" style="background:#080808;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display">The journey behind the frames.</h2>
+      <p>Every project is a new challenge, every edit is a new experience, and every frame is another step forward.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Projects completed</div></div>
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Happy clients</div></div>
+      <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Years of experience</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Creative commitment</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATIVE EXPERTISE -->
+<section class="section section-alt" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display">More than just cuts<br>and transitions.</h2>
+      <p>I believe video editing is not just about putting clips together. It's about creating an experience that connects with people.</p>
+    </div>
+    <div class="expertise-grid">
+      <a class="card-int" href="#contact">
+        <div class="card-row">
+          <div>
+            <div class="card-title">Cinematic Color Grading</div>
+            <div class="card-desc">Creating moods through colors and tones.</div>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+      </a>
+      <a class="card-int" href="#contact">
+        <div class="card-row">
+          <div>
+            <div class="card-title">Motion Graphics</div>
+            <div class="card-desc">Bringing visuals to life with movement.</div>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+      </a>
+      <a class="card-int" href="#contact">
+        <div class="card-row">
+          <div>
+            <div class="card-title">Creative Editing</div>
+            <div class="card-desc">Crafting engaging stories with perfect pacing.</div>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+      </a>
+      <a class="card-int" href="#contact">
+        <div class="card-row">
+          <div>
+            <div class="card-title">Sound Design</div>
+            <div class="card-desc">Adding depth and emotion to every frame.</div>
+          </div>
+          <span class="arrow">↗</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" style="background:#080808;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="display">Words that keep me creating.</h2>
+      <p>Great edits create impressions. Happy clients create lasting motivation.</p>
+    </div>
+    <div class="reviews">
+      <article class="review">
+        <div class="quote-mark">“</div>
+        <p class="body">The final output was beyond expectations. The storytelling, smooth transitions and attention to detail made the video truly stand out.</p>
+        <div class="review-foot">
+          <div class="avatar">RK</div>
+          <div><div class="who-name">Rohan Kapoor</div><div class="who-role">Content Creator</div></div>
+        </div>
+      </article>
+      <article class="review">
+        <div class="quote-mark">“</div>
+        <p class="body">Exactly the cinematic vibe I wanted. Professional work, creative approach and a perfect understanding of the vision.</p>
+        <div class="review-foot">
+          <div class="avatar">AD</div>
+          <div><div class="who-name">Ananya Desai</div><div class="who-role">Brand / Business</div></div>
+        </div>
+      </article>
+      <article class="review">
+        <div class="quote-mark">“</div>
+        <p class="body">Every frame tells a story. Amazing editing skills with a unique visual style. Definitely looking forward to working together again.</p>
+        <div class="review-foot">
+          <div class="avatar">VR</div>
+          <div><div class="who-name">Vikram Rao</div><div class="who-role">Individual Client</div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OUTRO / CONTACT + FREE AUDIT -->
+<section class="outro" id="contact">
+  <div class="outro-bg"></div>
+  <div class="outro-scrim"></div>
+
+  <div class="outro-inner">
+    <div class="eyebrow">Have a story to tell?</div>
+    <h2 class="display outro-title">Let's make something<span class="serif-italic">Unforgettable.</span></h2>
+    <p class="outro-tag">Your vision. My creativity. One incredible visual story.</p>
+    <p class="outro-body">Whether it's a brand film, music video, cinematic reel or a creative project, let's bring your ideas to life.</p>
+
+    <div style="padding-top:8px; width:100%; display:flex; flex-direction:column; align-items:center;">
+      <a class="btn btn-primary" href="#audit">Let's work together ↗</a>
+    </div>
+
+    <!-- FREE AUDIT FORM: only name, email, phone -->
+    <form class="audit" id="audit" novalidate>
+      <label>Name
+        <input type="text" id="name" name="name" placeholder="Your full name" required />
+      </label>
+      <label>Email
+        <input type="email" id="email" name="email" placeholder="you@example.com" required />
+      </label>
+      <label>Phone
+        <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000" required />
+      </label>
+      <button class="btn btn-primary" type="submit" id="submitBtn">Free Audit for ₹1</button>
+      <div class="status" id="status"></div>
+      <a class="btn btn-primary pay-link" id="payLink" href="https://payments.cashfree.com/forms/getaudit" target="_blank" rel="noopener">Pay ₹1 to confirm audit ↗</a>
+    </form>
+
+    <div class="social">
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Email</a>
+      <a href="#">LinkedIn</a>
+    </div>
+    <div class="outro-closing">“Don't just watch the story. Let's create it.”</div>
+  </div>
+</section>
+
+<script>
+  // ---- Config ----
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz0F83d_AZ6G-SwTGyxwigz_o1SVd5jaCpEm12ogp5tMrQwzV7dszFBlPusRGrg7LC7tg/exec";
+
+  const form = document.getElementById("audit");
+  const btn = document.getElementById("submitBtn");
+  const statusEl = document.getElementById("status");
+  const payLink = document.getElementById("payLink");
+
+  function showSuccess() {
+    statusEl.className = "status ok";
+    statusEl.textContent = "Thanks! Your details are saved. Complete the ₹1 payment to confirm your audit.";
+    payLink.classList.add("show");
+    btn.disabled = false;
+    btn.textContent = "Free Audit for ₹1";
+    form.reset();
+  }
+
+  function showError() {
+    statusEl.className = "status err";
+    statusEl.textContent = "Something went wrong. Please try again.";
+    btn.disabled = false;
+    btn.textContent = "Free Audit for ₹1";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !email || !phone) {
+      statusEl.className = "status err";
+      statusEl.textContent = "Please fill in name, email and phone.";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Submitting...";
+    statusEl.className = "status";
+    statusEl.textContent = "";
+    payLink.classList.remove("show");
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+
+</body>
+</html>
